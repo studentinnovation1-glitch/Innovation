@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Food Safety Scanner</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { background: #0f172a; color: white; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        .dashboard { width: 100%; max-width: 800px; background: #1e293b; padding: 25px; border-radius: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5); }
+        .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 20px; }
+        .stat-box { background: #334155; padding: 15px; border-radius: 10px; text-align: center; }
+        #myChart { background: #334155; border-radius: 10px; margin-top: 15px; }
+        .btn-analyze { width: 100%; padding: 15px; background: #3b82f6; color: white; border: none; border-radius: 10px; cursor: pointer; font-size: 1.1em; font-weight: bold; margin-top: 15px; }
+        .btn-analyze:hover { background: #2563eb; }
+        #ai_box { background: rgba(59, 130, 246, 0.2); padding: 15px; border-radius: 10px; margin-top: 15px; font-style: italic; border: 1px solid #3b82f6; }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <h2 style="text-align:center;">🍎 Full-Sensor AI Food Safety Scanner</h2>
+        
+        <div class="stats-grid">
+            <div class="stat-box">MQ135 Gas: <strong id="m135_val">--</strong></div>
+            <div class="stat-box">MQ4 Methane: <strong id="m4_val">--</strong></div>
+            <div class="stat-box">Temp: <strong id="temp_val">--</strong>°C</div>
+            <div class="stat-box">Hum: <strong id="hum_val">--</strong>%</div>
+            <div class="stat-box" style="grid-column: span 2;">RGB Color: (<span id="r_val">--</span>, <span id="g_val">--</span>, <span id="b_val">--</span>)</div>
+        </div>
+
+        <button class="btn-analyze" onclick="triggerAnalysis()">Ask StepFun AI for Analysis</button>
+        <div id="ai_box">
+            <strong>StepFun AI Conclusion:</strong> <br>
+            <span id="ai_text">Waiting for data...</span>
+        </div>
+
+        <canvas id="myChart" height="200"></canvas>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
